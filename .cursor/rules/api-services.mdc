@@ -1,0 +1,42 @@
+---
+description: API service layer and data fetching conventions
+globs: **/{services,api,hooks}/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# API & Data Fetching
+
+## Service Layer
+
+- Keep HTTP logic in `src/services/` — components should not call `fetch` directly
+- One service file per domain: `authService.ts`, `userService.ts`
+- Return typed responses; throw on failure so callers can handle errors
+
+```typescript
+// src/services/userService.ts
+import type { User } from '@/types/user';
+
+const BASE_URL = import.meta.env.VITE_API_URL;
+
+export async function getUser(id: string): Promise<User> {
+  const res = await fetch(`${BASE_URL}/users/${id}`);
+  if (!res.ok) throw new Error(`Failed to fetch user: ${res.status}`);
+  return res.json();
+}
+```
+
+## Custom Data Hooks
+
+- Wrap service calls in hooks for components: `useUser(id)`, `useLogin()`
+- Expose `{ data, isLoading, error, refetch }` consistently
+
+## Request Conventions
+
+- Use environment variables for base URLs
+- Send JSON with `Content-Type: application/json`
+- Include auth tokens via a shared interceptor or helper, not inline in every call
+
+## Error UX
+
+- Map HTTP status codes to user-friendly messages in the UI layer
+- Log technical details to console; show plain language to users
