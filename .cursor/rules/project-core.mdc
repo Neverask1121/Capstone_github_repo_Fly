@@ -1,0 +1,47 @@
+---
+description: Core standards for the Capstone React + TypeScript project
+alwaysApply: true
+---
+
+# Capstone Project Core Standards
+
+## Project Context
+
+This is a Capstone project repository. Keep changes focused, well-documented, and aligned with academic deliverable expectations.
+
+## General Principles
+
+- Minimize scope — fix only what the task requires
+- Match existing conventions before introducing new patterns
+- Prefer readable code over clever abstractions
+- Do not commit secrets (`.env`, API keys, credentials)
+
+## Project Structure
+
+```
+src/
+  components/   # Reusable UI components
+  pages/        # Route-level views (or app/ for Next.js App Router)
+  hooks/        # Custom React hooks
+  services/     # API calls and external integrations
+  types/        # Shared TypeScript types/interfaces
+  utils/        # Pure helper functions
+```
+
+## Environment & Config
+
+- Store secrets in `.env.local` (never commit)
+- Provide `.env.example` with placeholder values for required vars
+- Use `import.meta.env` (Vite) or `process.env` (Next.js) — never hardcode URLs or keys
+
+## Git & Commits
+
+- Write commit messages in imperative mood: "Add login form", "Fix auth redirect"
+- One logical change per commit
+- Do not force-push to main/master
+
+## Dependencies
+
+- Prefer well-maintained packages with active communities
+- Avoid adding dependencies for one-liner utilities
+- Run `npm install` / `pnpm install` after changing lockfiles
