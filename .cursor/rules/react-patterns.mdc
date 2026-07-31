@@ -1,0 +1,54 @@
+---
+description: React component and hook patterns
+globs: **/*.{tsx,jsx}
+alwaysApply: false
+---
+
+# React Patterns
+
+## Components
+
+- Use functional components with typed props
+- One component per file; filename matches component name (`UserCard.tsx` → `UserCard`)
+- Colocate component-specific styles; extract shared styles to a design system or globals
+
+```tsx
+// ✅ GOOD
+interface UserCardProps {
+  name: string;
+  email: string;
+  onSelect?: (id: string) => void;
+}
+
+export function UserCard({ name, email, onSelect }: UserCardProps) {
+  return (
+    <article className="user-card">
+      <h2>{name}</h2>
+      <p>{email}</p>
+    </article>
+  );
+}
+```
+
+## Hooks
+
+- Extract reusable logic into custom hooks in `src/hooks/`
+- Prefix hook files and exports with `use` (`useAuth.ts` → `useAuth`)
+- Keep hooks focused — one responsibility per hook
+
+## State
+
+- Prefer local state; lift only when siblings need shared data
+- Use context sparingly for truly global concerns (auth, theme)
+- Avoid prop drilling beyond 2–3 levels — consider context or composition
+
+## Effects
+
+- Minimize `useEffect` — prefer event handlers and derived state
+- Always include cleanup for subscriptions, timers, and listeners
+- Specify correct dependency arrays
+
+## Performance
+
+- Do not premature-optimize with `memo`/`useMemo`/`useCallback`
+- Add memoization only when profiling shows a real bottleneck

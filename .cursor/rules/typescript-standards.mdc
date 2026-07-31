@@ -1,0 +1,57 @@
+---
+description: TypeScript conventions for this project
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# TypeScript Standards
+
+## Typing
+
+- Enable strict mode; avoid `any` — use `unknown` and narrow with type guards
+- Define shared types in `src/types/` instead of duplicating inline
+- Prefer `interface` for object shapes, `type` for unions and utility types
+
+```typescript
+// ❌ BAD
+const fetchUser = async (id: any) => { ... }
+
+// ✅ GOOD
+interface User {
+  id: string;
+  name: string;
+}
+
+const fetchUser = async (id: string): Promise<User> => { ... }
+```
+
+## Error Handling
+
+- Never swallow errors in empty catch blocks
+- Wrap async operations with meaningful error messages
+
+```typescript
+// ❌ BAD
+try {
+  await api.post('/login', data);
+} catch (e) {}
+
+// ✅ GOOD
+try {
+  await api.post('/login', data);
+} catch (error) {
+  console.error('Login failed', error);
+  throw new Error('Unable to sign in. Please try again.', { cause: error });
+}
+```
+
+## Imports
+
+- Use path aliases (`@/components/...`) when configured
+- Group imports: external libs → internal modules → types → styles
+
+## Naming
+
+- `PascalCase` for components, types, interfaces
+- `camelCase` for functions, variables, hooks
+- `SCREAMING_SNAKE_CASE` for constants
